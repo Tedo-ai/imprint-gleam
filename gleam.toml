@@ -1,0 +1,20 @@
+name = "imprint"
+version = "0.1.0"
+description = "Gleam SDK for the Imprint observability platform"
+repository = { type = "github", user = "Tedo-ai", repo = "imprint-gleam" }
+licences = ["MIT"]
+
+gleam = ">= 1.4.0"
+target = "erlang"
+
+[dependencies]
+gleam_stdlib = "~> 0.68"
+gleam_erlang = "~> 1.0"
+gleam_crypto = "~> 1.5"
+gleam_json = "~> 3.0"
+gleam_http = "~> 4.0"
+gleam_httpc = "~> 5.0"
+envoy = "~> 1.0"
+
+[dev-dependencies]
+gleeunit = "~> 1.0"
