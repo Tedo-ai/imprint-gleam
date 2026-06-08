@@ -38,7 +38,7 @@ Set these environment variables:
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
 | `IMPRINT_API_KEY` | Yes | - | Your Imprint API key |
-| `IMPRINT_INGEST_URL` | No | `https://api.imprint.cloud/v1/spans` | Ingest endpoint URL |
+| `IMPRINT_INGEST_URL` | No | `https://ingest.imprint.cloud/v1/spans` | Ingest endpoint URL |
 | `IMPRINT_SERVICE_NAME` | No | `gleam-app` | Service name for spans |
 | `IMPRINT_NAMESPACE` | No | `default` | Namespace for grouping spans |
 
@@ -118,3 +118,14 @@ let _ = imprint.send_span(parent, cfg)
 ## License
 
 MIT
+
+## Async Export Rule
+
+Imprint SDKs **must not perform HTTP on the caller (request) thread**. Recording
+a span/log/metric is a non-blocking enqueue; reaching `batch_size` signals the
+background worker, which owns all export I/O. Buffer overflow drops (backpressure).
+Synchronous flush is only allowed at shutdown.
+
+**This SDK:** review — verify the export path is off the caller; see the rule doc.
+
+Full rule + runtime-specific guidance: `imprint-internal/docs/sdk-async-export-rule.md`.
